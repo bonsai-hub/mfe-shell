@@ -2,7 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import { cleanup, render, screen } from '@testing-library/angular';
 import { afterEach, describe, expect, it } from 'vitest';
 import { provideBonsaiI18n } from '@bonsai-hub/design-system';
-import { REGISTRE_FRONTS, type RegistreFronts } from '../../core/registry/front-registry';
+import type { RegistreFronts } from '../../core/registry/front-registry';
+import { REGISTRE_FRONTS } from '../../core/registry/registre-fronts.token';
 import { HomePageComponent } from './home-page.component';
 
 const registreVide: RegistreFronts = { fronts: [], source: 'aucune' };

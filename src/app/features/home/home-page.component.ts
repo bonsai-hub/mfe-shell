@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { BhLayout } from '@bonsai-hub/design-system';
-import { REGISTRE_FRONTS } from '../../core/registry/front-registry';
+import { REGISTRE_FRONTS } from '../../core/registry/registre-fronts.token';
 
 @Component({
   selector: 'bs-home-page',

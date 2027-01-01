@@ -1,7 +1,8 @@
 import { bootstrapApplication } from '@angular/platform-browser';
 import { App } from './app/app.component';
 import { appConfig } from './app/app.config';
-import { REGISTRE_FRONTS, type RegistreFronts } from './app/core/registry/front-registry';
+import type { RegistreFronts } from './app/core/registry/front-registry';
+import { REGISTRE_FRONTS } from './app/core/registry/registre-fronts.token';
 
 export function demarrer(registre: RegistreFronts): Promise<unknown> {
   return bootstrapApplication(App, {
