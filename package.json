@@ -1,6 +1,6 @@
 {
   "name": "mfe-shell",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Micro-frontend Angular de bonsai (shell).",
   "private": true,
   "license": "UNLICENSED",
