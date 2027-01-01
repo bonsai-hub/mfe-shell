@@ -1,35 +1,28 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { BhLayout } from '@bonsai-hub/design-system';
 import { REGISTRE_FRONTS } from '../../core/registry/registre-fronts.token';
 
 @Component({
   selector: 'bs-home-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [BhLayout],
   template: `
-    <bh-layout>
-      <span bhLayoutBrand>shell</span>
-      <span bhLayoutTitle>shell</span>
-      <section class="home">
-        <h1>shell</h1>
-        <p>
-          Fronts inscrits au registre ({{ origine }}) :
-          @if (registre.fronts.length === 0) {
-            aucun.
-          }
-        </p>
-        @if (registre.fronts.length > 0) {
-          <ul>
-            @for (front of registre.fronts; track front.nom) {
-              <li>
-                {{ front.nom }} <small>v{{ front.version }}</small>
-              </li>
-            }
-          </ul>
+    <section class="home">
+      <h1>shell</h1>
+      <p>
+        Fronts inscrits au registre ({{ origine }}) :
+        @if (registre.fronts.length === 0) {
+          aucun.
         }
-      </section>
-      <span bhLayoutFooter>bonsai · shell</span>
-    </bh-layout>
+      </p>
+      @if (registre.fronts.length > 0) {
+        <ul>
+          @for (front of registre.fronts; track front.nom) {
+            <li>
+              {{ front.nom }} <small>v{{ front.version }}</small>
+            </li>
+          }
+        </ul>
+      }
+    </section>
   `,
   styles: `
     .home {

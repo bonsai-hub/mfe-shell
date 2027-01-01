@@ -4,6 +4,12 @@ Toutes les évolutions notables de ce projet sont documentées ici.
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet suit le [versionnement sémantique](https://semver.org/lang/fr/).
 
+## [0.2.2] - 2027-01-01
+
+### Corrigé
+
+- Page d'accueil : la coquille (menu, en-tête, pied de page) n'est plus dupliquée ; seule celle de l'application reste.
+
 ## [0.2.1] - 2027-01-01
 
 ### Corrigé
