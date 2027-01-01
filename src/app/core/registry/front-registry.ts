@@ -23,7 +23,8 @@ export interface RegistreFronts {
 /** Fronts injectés au démarrage, lisibles par les composants. */
 export const REGISTRE_FRONTS = new InjectionToken<RegistreFronts>('REGISTRE_FRONTS');
 
-export const URL_REGISTRE = '/registre/api/fronts';
+/** Via la passerelle, `/registre/` est réécrit en `/api/` : `/registre/fronts` atteint `GET /api/fronts`. */
+export const URL_REGISTRE = '/registre/fronts';
 export const CLE_CACHE_REGISTRE = 'bs-registre-fronts';
 
 export interface OptionsRegistre {
