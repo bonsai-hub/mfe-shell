@@ -6,7 +6,7 @@ Décisions : [ADR 0013](https://github.com/bonsai-hub/docs/blob/main/decisions/0
 
 ## Fonctionnement au démarrage
 
-1. Le shell lit `GET /registre/api/fronts` (via la passerelle). Le registre renvoie la liste des fronts : `nom`, `version`, `entree`.
+1. Le shell lit `GET /registre/fronts` (via la passerelle, qui réécrit `/registre/` en `/api/`). Le registre renvoie la liste des fronts : `nom`, `version`, `entree`.
 2. Si le registre ne répond pas, le shell reprend la dernière liste connue (stockée dans le navigateur). Si aucune liste n'existe, il démarre sans fronts.
 3. Native Federation est initialisé avec ces fronts (`nom` → `entree`), puis l'application démarre.
 
