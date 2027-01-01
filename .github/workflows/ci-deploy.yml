@@ -1,0 +1,31 @@
+# Déploiement sur bonsai. Valide le compose et l'image sur chaque PR ; déploie seulement sur push sur main.
+# Pas de secret applicatif : le shell n'a ni base ni jeton.
+name: mfe-shell déploiement
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  valider:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Valider le compose et construire l'image
+        run: |
+          docker compose config -q
+          docker compose build
+
+  deployer:
+    if: github.event_name == 'push'
+    needs: valider
+    uses: bonsai-hub/templates/.github/workflows/deploy.yml@main
+    with:
+      depot: mfe-shell
+    secrets:
+      TS_AUTHKEY: ${{ secrets.TS_AUTHKEY }}
+      DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      DEPLOY_HOST_FINGERPRINT: ${{ secrets.DEPLOY_HOST_FINGERPRINT }}
+      DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
