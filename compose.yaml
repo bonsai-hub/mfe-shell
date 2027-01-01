@@ -1,0 +1,29 @@
+# Service mfe-shell sur bonsai. Page d'entrée servie par la passerelle (infra-edge) sous /.
+# Réseau edge uniquement : le shell n'a ni base ni secret.
+
+name: mfe-shell
+
+services:
+  app:
+    build: .
+    image: mfe-shell:latest
+    container_name: mfe-shell
+    restart: unless-stopped
+    networks:
+      - edge
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1/healthz']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+
+networks:
+  edge:
+    external: true
+    name: edge
