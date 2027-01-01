@@ -58,7 +58,8 @@
               "node_modules/@bonsai-hub/design-system/styles/overrides.css",
               "src/styles.css"
             ],
-            "polyfills": ["es-module-shims"]
+            "polyfills": ["es-module-shims"],
+            "baseHref": "/"
           },
           "configurations": {
             "production": {
