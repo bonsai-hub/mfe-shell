@@ -4,6 +4,13 @@ Toutes les évolutions notables de ce projet sont documentées ici.
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet suit le [versionnement sémantique](https://semver.org/lang/fr/).
 
+## [0.2.1] - 2027-01-01
+
+### Corrigé
+
+- Page /monitoring : le shell charge ses fichiers depuis la racine (`<base href="/">`), sinon ils étaient demandés sous /monitoring/.
+- Le shell sert la page /monitoring avec ou sans barre finale (règles de la passerelle).
+
 ## [0.2.0] - 2027-01-01
 
 ### Ajouté
