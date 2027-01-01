@@ -4,6 +4,14 @@ Toutes les évolutions notables de ce projet sont documentées ici.
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet suit le [versionnement sémantique](https://semver.org/lang/fr/).
 
+## [0.2.0] - 2027-01-01
+
+### Ajouté
+
+- Menu latéral (Accueil, Monitoring) sur la coquille commune, avec le design system.
+- Route `/monitoring` : la page du dashboard est chargée à l'exécution depuis le front monitoring (Native Federation). Si le front est indisponible, un message s'affiche et le reste du shell continue de fonctionner.
+- Thème sombre bleu, fourni par la lib (`lib-design-system` 0.2.1).
+
 ## [0.1.1] - 2027-01-01
 
 ### Corrigé
