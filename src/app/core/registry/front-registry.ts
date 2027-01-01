@@ -1,5 +1,3 @@
-import { InjectionToken } from '@angular/core';
-
 /**
  * Registre des micro-frontends (ADR 0019) : le shell lit la liste au démarrage,
  * puis charge chaque front à son adresse d'entrée (ADR 0013).
@@ -19,9 +17,6 @@ export interface RegistreFronts {
   readonly fronts: readonly FrontEntry[];
   readonly source: SourceRegistre;
 }
-
-/** Fronts injectés au démarrage, lisibles par les composants. */
-export const REGISTRE_FRONTS = new InjectionToken<RegistreFronts>('REGISTRE_FRONTS');
 
 /** Via la passerelle, `/registre/` est réécrit en `/api/` : `/registre/fronts` atteint `GET /api/fronts`. */
 export const URL_REGISTRE = '/registre/fronts';

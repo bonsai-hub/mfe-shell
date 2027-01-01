@@ -45,6 +45,13 @@
             "index": "src/index.html",
             "outputPath": "dist",
             "tsConfig": "tsconfig.app.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "src/assets",
+                "output": "assets"
+              }
+            ],
             "styles": [
               "node_modules/ng-zorro-antd/ng-zorro-antd.variable.css",
               "node_modules/@bonsai-hub/design-system/styles/tokens.css",
